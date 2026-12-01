@@ -12,7 +12,7 @@ description: >-
 license: MIT
 metadata:
   author: alexcollins
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Design contract
@@ -143,7 +143,9 @@ Run the generator again afterwards: the preview renders the body too.
 `design/preview.html` is already there. Open it and check every theme, the type ramp and the
 components look right. To host it with the site, point `preview.file` into the public folder
 (`public/design-system/index.html`); it carries `noindex`. Keep it out of the sitemap and the
-navigation.
+navigation. `noindex` keeps it out of search, not out of reach: if DESIGN.md's prose names
+anything internal (admin paths, an internal tool, unreleased plans), set `preview.guide: false`
+so the hosted page shows the tokens only.
 
 Then the reference captures, when the app can run here:
 
