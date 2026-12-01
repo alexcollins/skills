@@ -28,7 +28,7 @@ value the code doesn't. `--init` writes a proposal; review every mapping before 
 | `extra` | | Values that live in code, not CSS: `[{ "name": "heroGradient", "file": "components/hero-canvas.tsx", "const": "GRADIENT" }]`. Must be a plain array or object literal. Kept in tokens.json under `$extensions` |
 | `references` | | Extra files that *use* tokens (a theme.ts, a plugin), so `--report` doesn't call their tokens unused |
 | `output` | | Where tokens.json goes. Default `design/tokens.json` |
-| `preview` | | `{ "file": "design/preview.html", "fonts": { "Geist Sans": "Geist" }, "googleFonts": true, "sample": "…" }`, or `false` for none. See [the preview](#the-preview) |
+| `preview` | | `{ "file": "design/preview.html", "fonts": { "Geist Sans": "Geist" }, "googleFonts": true, "guide": true, "sample": "…" }`, or `false` for none. See [the preview](#the-preview) |
 | `designMd` | for DESIGN.md | The frontmatter mapping. Without it, only tokens.json is written |
 
 `designMd` keys: `file` (default `DESIGN.md`), `name`, `description`, `themes`, `all`, `colors`,
@@ -225,7 +225,11 @@ stylesheet.
   family; `"googleFonts": false` turns the requests off. Without the font, the sample falls back to
   the right kind of face (sans, serif or mono).
 - **Hosting.** Point `file` into the public folder — `public/design-system/index.html` — and it
-  ships with the site. It carries `noindex`; keep it out of the sitemap and navigation.
+  ships with the site. It carries `noindex`; keep it out of the sitemap and navigation. `noindex`
+  only keeps it out of search: anyone with the URL can read it.
+- **Guide.** `"guide": false` leaves DESIGN.md's prose out of the preview, so only the token
+  sections render. Set it whenever a public preview would otherwise publish internal paths, tools
+  or plans the prose mentions. DESIGN.md itself is unchanged and agents still read all of it.
 - **Gated.** `--check` fails when the preview is out of date — including after a prose edit,
   because it renders the body. Run `npm run tokens` after editing DESIGN.md.
 

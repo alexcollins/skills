@@ -303,6 +303,27 @@ test('"all": true publishes every colour and radius the stylesheets declare, wit
   }
 });
 
+test('preview.guide: false keeps DESIGN.md prose off a public preview', () => {
+  const root = fixture();
+  try {
+    assert.equal(run(root).status, 0);
+    const md = readFileSync(join(root, 'DESIGN.md'), 'utf8');
+    writeFileSync(join(root, 'DESIGN.md'), md + '\n## Overview\n\nThe admin lives at /internal/admin.\n');
+    assert.equal(run(root).status, 0);
+    assert.match(readFileSync(join(root, 'design/preview.html'), 'utf8'), /\/internal\/admin/);
+    const cfgPath = join(root, 'design/tokens.config.json');
+    const cfg = JSON.parse(readFileSync(cfgPath, 'utf8'));
+    writeFileSync(cfgPath, JSON.stringify({ ...cfg, preview: { guide: false } }));
+    assert.equal(run(root).status, 0);
+    const html = readFileSync(join(root, 'design/preview.html'), 'utf8');
+    assert.doesNotMatch(html, /\/internal\/admin|id="guide"/);
+    assert.match(html, /id="colors"/, 'the tokens still render');
+    assert.equal(run(root, '--check').status, 0);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test('a mapping to a token that does not exist fails loudly instead of guessing', () => {
   const root = fixture();
   try {

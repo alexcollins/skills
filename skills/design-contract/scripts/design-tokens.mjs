@@ -47,7 +47,7 @@ import { dirname, join, relative, resolve, extname, sep } from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
-export const VERSION = '2.0.0';
+export const VERSION = '2.0.1';
 
 /* ── CLI ─────────────────────────────────────────────────────────── */
 
@@ -1645,7 +1645,9 @@ function renderPreview(config, fm, body, tokens) {
   if (tokens.zIndex) more.push(`<h3>Z-index</h3><table>${list('zIndex', String)}</table>`);
   if (tokens.breakpoint) more.push(`<h3>Breakpoints</h3><table>${list('breakpoint', dim)}</table>`);
   if (more.length) section('more', 'More tokens', more.join(''));
-  if (body.trim()) section('guide', 'Guidelines', `<div class="prose">${renderMarkdown(body, first)}</div>`);
+  /* preview.guide: false leaves DESIGN.md's prose out — for a preview served
+     publicly when the prose names internal paths, tools or plans. */
+  if (p.guide !== false && body.trim()) section('guide', 'Guidelines', `<div class="prose">${renderMarkdown(body, first)}</div>`);
 
   const switcher = themes.length > 1 ? `<div class="themes">${themes.map((t, i) => `<button data-set="${esc(t.name)}"${i === 0 ? ' aria-pressed="true"' : ''}>${esc(t.name)}</button>`).join('')}</div>` : '';
   const bg0 = ground(first);
