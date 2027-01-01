@@ -57,6 +57,13 @@ Each `build` then starts fresh from the plan, which is why the plan is a file.
 `debug` and `architecture` meet: when a bug can't be locked down by a test because there's no good
 seam, that's an `architecture` candidate.
 
+### In Claude Projects
+
+Threads load the skills vendored in the project's repositories, so type `/grill` and the rest in a
+thread. The project chat has no repository: it only sees skills saved to your claude.ai account.
+Messages there reach Claude wrapped, not as commands, so Claude starts the skill for you. That is
+why no skill here sets `disable-model-invocation`, which would refuse it.
+
 ## The set
 
 | | Skill | What it does |

@@ -5,11 +5,10 @@ description: >-
   machine — can pick up and continue from. Use when the user asks for a handoff, wants to move the
   work elsewhere, or is about to clear a long session mid-task.
 license: MIT
-disable-model-invocation: true
 argument-hint: "What will the next session be used for?"
 metadata:
   author: alexcollins
-  version: "1.0.0"
+  version: "1.0.1"
   adapted-from: mattpocock/skills — handoff (MIT)
 ---
 

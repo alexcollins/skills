@@ -6,10 +6,9 @@ description: >-
   own. Synthesis, not an interview. Use after grill, or when the user asks for a plan, a spec,
   tickets or a breakdown of the work.
 license: MIT
-disable-model-invocation: true
 metadata:
   author: alexcollins
-  version: "1.0.0"
+  version: "1.0.1"
   adapted-from: mattpocock/skills — to-spec, to-tickets (MIT)
 ---
 

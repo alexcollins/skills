@@ -6,10 +6,9 @@ description: >-
   files, tooling, access to information. Most severe first. Use when the user asks for a retro or
   retrospective, or after a session that went sideways.
 license: MIT
-disable-model-invocation: true
 metadata:
   author: alexcollins
-  version: "1.0.0"
+  version: "1.0.1"
   adapted-from: mattpocock/skills — retro, writing-for-agents (MIT)
 ---
 
